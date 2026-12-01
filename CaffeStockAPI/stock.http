@@ -23,13 +23,13 @@ PUT http://localhost:5081/api/stock/1
 Content-Type:application/json
 
 {
-  "Name": "Italian Espresso Blend 500g",
-  "ArticleId": 1,
-  "Price": 12.50,
-  "Quantity": 50
+  "Name": "Ethiopian Espresso Blend 1000g",
+  "Price": 15.50,
+  "Quantity": 70,
+  "ArticleId": 1
 }
 
 ### 
 
-DELETE http://localhost:5081/api/stock/4
+DELETE http://localhost:5081/api/stock/5
 
