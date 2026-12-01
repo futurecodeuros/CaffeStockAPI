@@ -16,6 +16,18 @@ dotnet run --launch-profile http
 
 The application applies database migrations on startup and stores inventory in `CaffeStock.db`. Open [the stock list](http://localhost:5081/api/stock) to see the current inventory as JSON.
 
+## React frontend
+
+I'm building the stock UI with React and Vite in [`stockui`](./stockui). With Node.js installed, run these commands from the repository root.
+
+```sh
+cd stockui
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
 ## API routes
 
 | Resource | List or create | Read, update or delete one |
