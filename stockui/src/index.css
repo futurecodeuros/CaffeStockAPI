@@ -52,6 +52,8 @@
 
 body {
   margin: 0;
+  background-image: url("background.jpg");
+  background-size: cover;
 }
 
 #root {
@@ -59,7 +61,6 @@ body {
   max-width: 100%;
   margin: 0 auto;
   text-align: center;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -71,17 +72,38 @@ h2 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
+ 
 }
 
-h1 {
-  font-size: 56px;
+h1, .naslov {
+  font-size: 70px;
   letter-spacing: -1.68px;
-  margin: 32px 0;
+  margin: 100px 20px;
   @media (max-width: 1024px) {
     font-size: 36px;
-    margin: 20px 0;
+    margin: 130px 0;
+       
   }
+
 }
+th, tr, .tabela  {
+  padding: 20px;
+  color: #ffffff;
+  margin: auto;
+  
+
+}
+
+.tabela {
+  padding: 20px;
+ background-color: #4e397e9c;
+  border: 1px solid;
+  border-collapse: collapse;
+}
+.trash {
+  background-color: #08060d00;
+    padding: 20px;
+ }
 h2 {
   font-size: 24px;
   line-height: 118%;
