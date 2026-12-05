@@ -54,7 +54,12 @@ function App() {
                       <td>{item.quantity}</td>
                       <td>{item.price}</td>
                       <td>{item.totalPrice}</td>
-                    <img className='trash' width="20px" src="delete.svg" alt="trash icon" />
+                   <button className='trash' alt="trash icon">
+                    <img src="change.svg" alt="change icon" className='trashicon'></img>
+                   </button>
+                   <button className='trash' alt="trash icon">
+                    <img src="delete.svg" alt="trash icon" className='trashicon'></img>
+                   </button>
                     </tr>
                   )  
                   )
