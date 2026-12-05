@@ -1,9 +1,12 @@
 import { useEffect, useState } from 'react';
 import { getStock } from './api/stock.js';
+import { postStock } from './api/stock.js';
 import './App.css';
+
 
 function App() {
   const [stock, setStock] = useState(null);
+  const [showAddForm, setShowAddForm] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
@@ -21,6 +24,27 @@ function App() {
 
     loadStock();
   }, []); 
+
+  async function handleAddStock(event) {
+    event.preventDefault()
+
+    const fields = new FormData(event.currentTarget)
+    const newStock = {
+        articleId: Number(fields.get('articleId')),
+        quantity: Number(fields.get('quantity')),
+        price: Number(fields.get('price')),
+        name: String(fields.get('name'))
+    }
+
+    try {
+        await postStock(newStock)
+        setShowAddForm(false)
+       const updatedStock = await getStock()
+setStock(updatedStock)
+    } catch (error) {
+        setError(error.message)
+    }
+}
 
   return (
     <>
@@ -66,8 +90,35 @@ function App() {
                   }
                 </tbody>
               </table>
+              
             )}
           </div>
+        <button 
+          type="button"
+            aria-label="Add stock"
+              onClick={() => setShowAddForm(true)}
+                >    +       </button>
+                        {showAddForm && 
+                <form onSubmit={handleAddStock}>
+                  <label>Article ID
+                    <input name="articleId" type="number" required />
+                  </label>
+
+                  <label>
+                    Quantity 
+                    <input name='quantity' type='number' step="any" required />
+                  </label>
+<label>
+                    Price 
+                    <input name='price' type='number' step="any" required />
+                  </label>
+                  <label>
+                    Name 
+                    <input name='name' type='text' required />
+                  </label>
+                  <button type="submit">Save</button>
+                </form>
+                        }
         </div>
       </section>
 
