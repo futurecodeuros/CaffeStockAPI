@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { getStock } from './api/stock.js';
+import { deleteStock, getStock } from './api/stock.js';
 import { postStock } from './api/stock.js';
 import './App.css';
 
@@ -9,7 +9,9 @@ function App() {
   const [showAddForm, setShowAddForm] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
+  
+  
+  useEffect(() => { // GET METHOD
     async function loadStock() {
       console.log('The page has loaded!');
       setError('');
@@ -25,7 +27,7 @@ function App() {
     loadStock();
   }, []); 
 
-  async function handleAddStock(event) {
+  async function handleAddStock(event) { // POST METHOD
     event.preventDefault()
 
     const fields = new FormData(event.currentTarget)
@@ -46,6 +48,22 @@ setStock(updatedStock)
     }
 }
 
+async function handleDeleteStock(id) { // DELETE METHOD
+  setError('');
+
+  try {
+    await deleteStock(id); // sending http request
+    setStock( function (currentStock) {
+      const itemsLeft = currentStock.filter(function (item) { // FILTERING REMAINING ITEMS BY ID THATS BEEN DELETED . 
+        return item.id !== id;
+      });
+
+      return itemsLeft;
+    })
+  } catch (error) {
+    setError(error.message);
+  }
+}
   return (
     <>
       <section id="center">
@@ -54,7 +72,7 @@ setStock(updatedStock)
           <h1 className="naslov">Welcome to Caffe Stock</h1>
 
         
-          {error && <p style={{ color: 'red' }}>Error: {error}</p>}
+          {error && <p style={{ color: 'red' }}>Something went wrong: {error}</p>}
 
           <div className="tabela">
             {stock?.length > 0 && (
@@ -78,10 +96,7 @@ setStock(updatedStock)
                       <td>{item.quantity}</td>
                       <td>{item.price}</td>
                       <td>{item.totalPrice}</td>
-                   <button className='trash' alt="trash icon">
-                    <img src="change.svg" alt="change icon" className='trashicon'></img>
-                   </button>
-                   <button className='trash' alt="trash icon">
+                   <button onClick={() => handleDeleteStock(item.id)} className='trash' alt="trash icon">
                     <img src="delete.svg" alt="trash icon" className='trashicon'></img>
                    </button>
                     </tr>
@@ -93,13 +108,13 @@ setStock(updatedStock)
               
             )}
           </div>
-        <button 
+        <button className='addbutton'
           type="button"
             aria-label="Add stock"
               onClick={() => setShowAddForm(true)}
                 >    +       </button>
                         {showAddForm && 
-                <form onSubmit={handleAddStock}>
+                <form onSubmit={handleAddStock} className='formo'>
                   <label>Article ID
                     <input name="articleId" type="number" required />
                   </label>
@@ -116,7 +131,7 @@ setStock(updatedStock)
                     Name 
                     <input name='name' type='text' required />
                   </label>
-                  <button type="submit">Save</button>
+                  <button type="submit" className='submitter'>Save</button>
                 </form>
                         }
         </div>

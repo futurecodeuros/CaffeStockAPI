@@ -24,3 +24,13 @@ export async function postStock(newStock) {
         }
     return request.json()
 }
+
+export async function deleteStock(id) {
+  const response = await fetch(`/api/stock/${id}`, {
+    method: 'DELETE',
+  });
+
+  if (!response.ok) {
+    throw new Error(`Removing the stock has failed. (HTTP ${response.status})`);
+  }
+}
