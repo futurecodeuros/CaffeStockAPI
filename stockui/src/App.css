@@ -187,3 +187,11 @@ main {
   color: var(--text-h);
   background-color: var(--bg);
 }
+
+.navbar {
+
+background-color: rgba(178, 110, 224, 0.062);
+padding: 50px;
+margin: 0px;
+display: flex;
+}

@@ -49,7 +49,9 @@
     filter: invert(1) brightness(2);
   }
 }
-
+.navbar {
+  padding: 100px;
+}
 body {
   margin: 0;
   background-image: url("background.jpg");
