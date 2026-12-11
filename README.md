@@ -2,6 +2,10 @@
 
 I work behind a bar, and counting stock is part of my job. I built CaffeStock to keep track of what’s on the shelf, how much is left and what it’s worth.
 
+![CaffeStock stock list](screenshots/04-after-add.png)
+
+More screenshots of adding and deleting stock are in [`screenshots`](./screenshots).
+
 ## Requirements
 
 Install the .NET 10 SDK. The API uses ASP.NET Core Minimal APIs and Entity Framework Core with SQLite. The first run restores the packages automatically. There’s no separate database server to set up.
