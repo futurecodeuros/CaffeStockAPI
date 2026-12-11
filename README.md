@@ -6,6 +6,8 @@ I work behind a bar, and counting stock is part of my job. I built CaffeStock to
 
 More screenshots of adding and deleting stock are in [`screenshots`](./screenshots).
 
+**Tech stack:** C#, ASP.NET Core Minimal APIs, Entity Framework Core, SQLite, React, Vite
+
 ## Requirements
 
 Install the .NET 10 SDK. The API uses ASP.NET Core Minimal APIs and Entity Framework Core with SQLite. The first run restores the packages automatically. There’s no separate database server to set up.
