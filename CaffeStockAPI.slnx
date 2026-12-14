@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="CaffeStockAPI.Tests/CaffeStockAPI.Tests.csproj" />
   <Project Path="CaffeStockAPI/CaffeStockAPI.csproj" />
 </Solution>
