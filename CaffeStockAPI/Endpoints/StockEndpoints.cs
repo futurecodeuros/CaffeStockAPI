@@ -21,6 +21,7 @@ public static class StockEndpoints
                     stock.Id,
                     stock.Name,
                     stock.Article!.Name,
+                    stock.ArticleId,
                     stock.Price,
                     stock.Quantity,
                     stock.TotalPrice
@@ -30,7 +31,8 @@ public static class StockEndpoints
         );
 
         // GET /api/stock/{id}
-        group.MapGet("/{id}", async (int id, CaffeStockContext dbContext) => {
+        group.MapGet("/{id}", async (int id, CaffeStockContext dbContext) =>
+        {
             var stock = await dbContext.CaffeStocks.FindAsync(id);
 
             return stock is null ? Results.NotFound() : Results.Ok(

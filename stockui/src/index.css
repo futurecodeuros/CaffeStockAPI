@@ -28,6 +28,7 @@
     --bg: #16171d;
   }
 }
+
 body {
   margin: 0;
   background-image: url("background.jpg");
@@ -49,58 +50,84 @@ h1 {
   font-family: var(--heading);
   font-weight: 500;
   color: var(--text-h);
- 
+
 }
 
-h1, .naslov {
+h1,
+.naslov {
   font-size: 70px;
   letter-spacing: -1.68px;
   margin: 100px 20px;
+
   @media (max-width: 1024px) {
     font-size: 36px;
     margin: 130px 0;
-       
+
   }
 
 }
-th, tr, .tabela  {
-  padding: 20px;
-  color: #ffffff;
-  margin: auto;
-  
 
+table {
+  border-collapse: collapse;
+  margin: auto;
+}
+
+th,
+td {
+  padding: 8px 14px;
+  color: #ffffff;
+}
+
+th {
+  border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
 .tabela {
-  padding: 20px;
- background-color: #413b529c;
+  padding: 16px;
+  color: #ffffff;
+  background-color: #413b529c;
   border: 1px solid;
-  border-collapse: collapse;
- margin: 10px;
- display: flex;
- align-items: center;
- justify-content: center;
+  margin: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
 .trash {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background-color: #dad2ee70;
-  width: 100%;
-}  
- .trashicon {
-    padding: 2px;
-    width: 27px;
-    margin: 3px;
-    }
+  border: none;
+  border-radius: 6px;
+  padding: 4px;
+  margin: 0 6px;
+}
+
+.trash:hover {
+  background-color: #dad2eeb0;
+}
+
+.trashicon {
+  width: 25px;
+}
+
 p {
   margin: 0;
 }
 
-.formo, label {
+.formo,
+label {
   display: flex;
   padding: 5px;
   flex-direction: column;
   width: 100%;
   align-items: center;
-  font-size:large;
+  font-size: large;
 }
 
 .submitter {
@@ -110,10 +137,14 @@ p {
 .addbutton {
   width: 10%;
   margin: 20px;
-  font-size: large;  
+  font-size: large;
 }
 
 .formField {
-  width:30%;
+  width: 30%;
   font-size: large;
+}
+
+button {
+  cursor: pointer;
 }

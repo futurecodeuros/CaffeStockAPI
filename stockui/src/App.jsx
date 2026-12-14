@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import './App.css';
-import { getArticles, postStock, deleteStock, getStock } from './api/stock.js'; 
+import { getArticles, postStock, deleteStock, getStock, putStock } from './api/stock.js';
 
 
 function App() {
@@ -8,7 +8,7 @@ function App() {
   const [showAddForm, setShowAddForm] = useState(false);
   const [error, setError] = useState('');
   const [articles, setArticles] = useState([]);
-
+  const [editingItem, setEditingItem] = useState(null);
 
   useEffect(() => {                 // GET METHOD
     async function loadStock() {
@@ -55,6 +55,27 @@ function App() {
       setShowAddForm(false)
       const updatedStock = await getStock()
       setStock(updatedStock)
+    } catch (error) {
+      setError(error.message)
+    }
+  }
+  async function handleUpdateStock(event) {              // PUT METHOD
+    event.preventDefault()
+    setError('');
+
+    const fields = new FormData(event.currentTarget)
+    const updatedStock = {
+      articleId: Number(fields.get('articleId')),
+      quantity: Number(fields.get('quantity')),
+      price: Number(fields.get('price')),
+      name: String(fields.get('name'))
+    }
+
+    try {
+      await putStock(editingItem.id, updatedStock)
+      setEditingItem(null)
+      const freshStock = await getStock()
+      setStock(freshStock)
     } catch (error) {
       setError(error.message)
     }
@@ -106,11 +127,15 @@ function App() {
                       <td >{item.name}</td>
                       <td>{item.article}</td>
                       <td>{item.quantity}</td>
-                      <td>{item.price}e</td>
-                      <td>{item.totalPrice}e </td>
+                      <td>{item.price} €</td>
+                      <td>{item.totalPrice} € </td>
                       <td> <button onClick={() => handleDeleteStock(item.id)} className='trash' aria-label='Delete'>
                         <img src="delete.svg" alt="trash icon" className='trashicon'></img>
-                      </button> </td>
+                      </button> 
+                        <button onClick={() => {setEditingItem(item); setShowAddForm(false)}} type='button' aria-label='Edit' className='trash'>
+                          <img src='change.svg' alt='change icon' className='trashicon'></img>
+                        </button>
+                      </td>
                     </tr>
                   )
                   )
@@ -118,12 +143,42 @@ function App() {
                 </tbody>
               </table>
 
-            )}
+            )} 
+            
+        
           </div>
+          <div> {editingItem && ( // show the form for updating
+            <form onSubmit={handleUpdateStock} className='formo' key={editingItem.id}>
+            <h2>Change stock..</h2>   
+            <label>Article
+                <select className='formField' name='articleId' required defaultValue={editingItem.articleId}>
+                  <option value="">Choose..</option>
+                  {articles.map(article => (
+                    <option key={article.id} value={article.id}>{article.name}</option>
+                  ))}
+                </select>
+              </label>
+
+              <label>
+                Quantity
+                <input className='formField' name='quantity' type='number' required defaultValue={editingItem.quantity} />
+              </label>
+              <label>
+                Price
+                <input className='formField' name='price' type='number' step="any" required defaultValue={editingItem.price} />
+              </label>
+              <label>
+                Name
+                <input className='formField' name='name' type='text' required defaultValue={editingItem.name} />
+              </label>
+              <button type="submit" className='submitter'>Save</button>
+              <button onClick={() => setEditingItem(null)} type="button" className='submitter' >Cancel</button>
+            </form> 
+           )} </div>
           <button className='addbutton'
             type="button"
             aria-label="Add stock"
-            onClick={() => setShowAddForm(true)}
+            onClick={() => {setShowAddForm(true); setEditingItem(null)}}
           >    +       </button>
           {showAddForm &&
             <form onSubmit={handleAddStock} className='formo'>
@@ -150,7 +205,7 @@ function App() {
               </label>
               <button type="submit" className='submitter'>Save</button>
               <button onClick={() => setShowAddForm(false)} type="button" className='submitter' >Cancel</button>
-            </form>
+            </form> 
           }
         </div>
       </section>
