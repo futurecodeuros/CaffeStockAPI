@@ -151,8 +151,8 @@ function App() {
                       <td>{item.name}</td>
                       <td>{item.article}</td>
                       <td>{item.quantity}</td>
-                      <td>{item.price} €</td>
-                      <td>{item.totalPrice} € </td>
+                      <td>{item.price.toFixed(2)} €</td>
+                      <td>{item.totalPrice.toFixed(2)} € </td>
                       <td>
                         {" "}
                         <button
