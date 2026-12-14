@@ -7,6 +7,15 @@ export async function getStock() {
 
     return response.json()
 }
+export async function getArticles() {
+    const response = await fetch('api/article')
+
+    if(!response.ok) {
+        throw new Error(`Loading the stock has not succeeded. (HTTP ${response.status}).`)
+    }
+
+    return response.json()
+}
 
 export async function postStock(newStock) {
     const options = {

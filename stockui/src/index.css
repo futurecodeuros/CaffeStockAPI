@@ -49,9 +49,6 @@
     filter: invert(1) brightness(2);
   }
 }
-.navbar {
-  padding: 100px;
-}
 body {
   margin: 0;
   background-image: url("background.jpg");
@@ -149,15 +146,20 @@ code {
   flex-direction: column;
   width: 100%;
   align-items: center;
-  font-size:medium;
+  font-size:large;
 }
 
 .submitter {
-  margin: 20px;
+  margin: 10px;
 }
 
 .addbutton {
   width: 10%;
   margin: 20px;
   font-size: large;  
+}
+
+.formField {
+  width:30%;
+  font-size: large;
 }

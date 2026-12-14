@@ -1,19 +1,17 @@
 import { useEffect, useState } from 'react';
-import { deleteStock, getStock } from './api/stock.js';
-import { postStock } from './api/stock.js';
 import './App.css';
+import { getArticles, postStock, deleteStock, getStock } from './api/stock.js'; 
 
 
 function App() {
   const [stock, setStock] = useState(null);
   const [showAddForm, setShowAddForm] = useState(false);
   const [error, setError] = useState('');
+  const [articles, setArticles] = useState([]);
 
-  
-  
+
   useEffect(() => {                 // GET METHOD
     async function loadStock() {
-      console.log('The page has loaded!');
       setError('');
 
       try {
@@ -22,48 +20,62 @@ function App() {
       } catch (err) {
         setError(err.message);
       }
-    }
 
+
+    }
+    async function loadArticles() {
+      setError('');
+
+      try {
+        const data = await getArticles();
+        setArticles(data);
+      } catch (err) {
+        setError(err.message);
+      }
+
+    }
+    loadArticles();
     loadStock();
-  }, []); 
+  }
+    , []);
 
   async function handleAddStock(event) {              // POST METHOD
     event.preventDefault()
 
     const fields = new FormData(event.currentTarget)
     const newStock = {
-        articleId: Number(fields.get('articleId')),
-        quantity: Number(fields.get('quantity')),
-        price: Number(fields.get('price')),
-        name: String(fields.get('name'))
+      articleId: Number(fields.get('articleId')),
+      quantity: Number(fields.get('quantity')),
+      price: Number(fields.get('price')),
+      name: String(fields.get('name'))
     }
 
     try {
-        await postStock(newStock)
-        setShowAddForm(false)
-       const updatedStock = await getStock()
-setStock(updatedStock)
+      await postStock(newStock)
+      setShowAddForm(false)
+      const updatedStock = await getStock()
+      setStock(updatedStock)
     } catch (error) {
-        setError(error.message)
+      setError(error.message)
     }
-}
-
-async function handleDeleteStock(id) {                       // DELETE METHOD
-  setError('');
-
-  try {
-    await deleteStock(id); // sending http request
-    setStock( function (currentStock) {
-      const itemsLeft = currentStock.filter(function (item) { // FILTERING REMAINING ITEMS BY ID THATS BEEN DELETED . 
-        return item.id !== id;
-      });
-
-      return itemsLeft;
-    })
-  } catch (error) {
-    setError(error.message);
   }
-}
+
+  async function handleDeleteStock(id) {                       // DELETE METHOD
+    setError('');
+
+    try {
+      await deleteStock(id); // sending http request
+      setStock(function (currentStock) {
+        const itemsLeft = currentStock.filter(function (item) { // FILTERING REMAINING ITEMS BY ID THATS BEEN DELETED . 
+          return item.id !== id;
+        });
+
+        return itemsLeft;
+      })
+    } catch (error) {
+      setError(error.message);
+    }
+  }
   return (
     <>
       <section id="center">
@@ -71,7 +83,7 @@ async function handleDeleteStock(id) {                       // DELETE METHOD
         <div>
           <h1 className="naslov">What's on the shelf?</h1>
 
-        
+
           {error && <p style={{ color: 'red' }}>Something went wrong: {error}</p>}
 
           <div className="tabela">
@@ -84,57 +96,63 @@ async function handleDeleteStock(id) {                       // DELETE METHOD
                     <th scope="col">Quantity</th>
                     <th scope="col">Price</th>
                     <th scope="col">Total</th>
+                    <th></th>
                   </tr>
                 </thead>
                 <tbody>
                   {stock.map((item) => (
-                   
-                   <tr key={item.id}>
-                
-                      <td >{item.name}</td> 
+
+                    <tr key={item.id}>
+
+                      <td >{item.name}</td>
                       <td>{item.article}</td>
                       <td>{item.quantity}</td>
                       <td>{item.price}</td>
                       <td>{item.totalPrice}</td>
-                   <button onClick={() => handleDeleteStock(item.id)} className='trash' alt="trash icon">
-                    <img src="delete.svg" alt="trash icon" className='trashicon'></img>
-                   </button>
+                      <td> <button onClick={() => handleDeleteStock(item.id)} className='trash' aria-label='Delete'>
+                        <img src="delete.svg" alt="trash icon" className='trashicon'></img>
+                      </button> </td>
                     </tr>
-                  )  
+                  )
                   )
                   }
                 </tbody>
               </table>
-              
+
             )}
           </div>
-        <button className='addbutton'
-          type="button"
+          <button className='addbutton'
+            type="button"
             aria-label="Add stock"
-              onClick={() => setShowAddForm(true)}
-                >    +       </button>
-                        {showAddForm && 
-                <form onSubmit={handleAddStock} className='formo'>
-                  <label>Article ID
-                    <input name="articleId" type="number" required />
-                  </label>
+            onClick={() => setShowAddForm(true)}
+          >    +       </button>
+          {showAddForm &&
+            <form onSubmit={handleAddStock} className='formo'>
+              <label>Article
+                <select className='formField' name='articleId' required>
+                  <option value="">Choose..</option>
+                  {articles.map(article => (
+                    <option key={article.id} value={article.id}>{article.name}</option>
+                  ))}
+                </select>
+              </label>
 
-                  <label>
-                    Quantity 
-                    <input name='quantity' type='number' step="any" required />
-                  </label>
-<label>
-                    Price 
-                    <input name='price' type='number' step="any" required />
-                  </label>
-                  <label>
-                    Name 
-                    <input name='name' type='text' required />
-                  </label>
-                  <button type="submit" className='submitter'>Save</button>
-                   <button onClick={() => setShowAddForm(false)} type="cancel" >Cancel</button>
-                </form>
-                        }
+              <label>
+                Quantity
+                <input className='formField' name='quantity' type='number' required />
+              </label>
+              <label>
+                Price
+                <input className='formField' name='price' type='number' step="any" required />
+              </label>
+              <label>
+                Name
+                <input className='formField' name='name' type='text' required />
+              </label>
+              <button type="submit" className='submitter'>Save</button>
+              <button onClick={() => setShowAddForm(false)} type="button" className='submitter' >Cancel</button>
+            </form>
+          }
         </div>
       </section>
 
