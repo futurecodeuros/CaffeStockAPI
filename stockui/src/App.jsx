@@ -11,7 +11,7 @@ function App() {
 
   
   
-  useEffect(() => { // GET METHOD
+  useEffect(() => {                 // GET METHOD
     async function loadStock() {
       console.log('The page has loaded!');
       setError('');
@@ -27,7 +27,7 @@ function App() {
     loadStock();
   }, []); 
 
-  async function handleAddStock(event) { // POST METHOD
+  async function handleAddStock(event) {              // POST METHOD
     event.preventDefault()
 
     const fields = new FormData(event.currentTarget)
@@ -48,7 +48,7 @@ setStock(updatedStock)
     }
 }
 
-async function handleDeleteStock(id) { // DELETE METHOD
+async function handleDeleteStock(id) {                       // DELETE METHOD
   setError('');
 
   try {
@@ -69,7 +69,7 @@ async function handleDeleteStock(id) { // DELETE METHOD
       <section id="center">
         <div className="hero"></div>
         <div>
-          <h1 className="naslov">Welcome to Caffe Stock</h1>
+          <h1 className="naslov">What's on the shelf?</h1>
 
         
           {error && <p style={{ color: 'red' }}>Something went wrong: {error}</p>}
@@ -132,6 +132,7 @@ async function handleDeleteStock(id) { // DELETE METHOD
                     <input name='name' type='text' required />
                   </label>
                   <button type="submit" className='submitter'>Save</button>
+                   <button onClick={() => setShowAddForm(false)} type="cancel" >Cancel</button>
                 </form>
                         }
         </div>
