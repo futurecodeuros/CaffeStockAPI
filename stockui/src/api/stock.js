@@ -38,6 +38,23 @@ export async function postStock(newStock) {
   return response.json();
 }
 
+export async function postArticle(newArticle) {
+  const options = {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(newArticle),
+  };
+  const response = await fetch("/api/article", options);
+  if (!response.ok) {
+    throw new Error(
+      `Sending the article request has failed. (HTTP ${response.status}.)`,
+    );
+  }
+  return response.json();
+}
+
 export async function deleteStock(id) {
   const response = await fetch(`/api/stock/${id}`, {
     method: "DELETE",

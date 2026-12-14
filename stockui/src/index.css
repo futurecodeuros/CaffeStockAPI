@@ -120,7 +120,7 @@ p {
   margin: 0;
 }
 
-.formo,
+
 label {
   display: flex;
   padding: 5px;
@@ -132,12 +132,16 @@ label {
 
 .submitter {
   margin: 10px;
+  width: 10%;
+  padding: 10px;
+
 }
 
-.addbutton {
-  width: 10%;
+.addbuttons {
+  width: 15%;
   margin: 20px;
   font-size: large;
+  padding: 10px;
 }
 
 .formField {
