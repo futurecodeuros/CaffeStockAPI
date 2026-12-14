@@ -79,7 +79,6 @@ function App() {
   return (
     <>
       <section id="center">
-        <div className="hero"></div>
         <div>
           <h1 className="naslov">What's on the shelf?</h1>
 
@@ -107,8 +106,8 @@ function App() {
                       <td >{item.name}</td>
                       <td>{item.article}</td>
                       <td>{item.quantity}</td>
-                      <td>{item.price}</td>
-                      <td>{item.totalPrice}</td>
+                      <td>{item.price}e</td>
+                      <td>{item.totalPrice}e </td>
                       <td> <button onClick={() => handleDeleteStock(item.id)} className='trash' aria-label='Delete'>
                         <img src="delete.svg" alt="trash icon" className='trashicon'></img>
                       </button> </td>
@@ -155,8 +154,6 @@ function App() {
           }
         </div>
       </section>
-
-      <div className="ticks"></div>
     </>
   );
 }
