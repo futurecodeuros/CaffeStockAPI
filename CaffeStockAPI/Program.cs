@@ -11,7 +11,7 @@ builder.Services.ConfigureHttpJsonOptions(options =>
 });
 builder.Services.AddValidation();
 
-var connString = "Data Source=CaffeStock.db";
+var connString = builder.Configuration.GetConnectionString("CaffeStock");
 builder.Services.AddSqlite<CaffeStockContext>(connString);
 var app = builder.Build();
 
