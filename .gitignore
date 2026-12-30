@@ -3,6 +3,11 @@
 ##
 ## Get latest from `dotnet new gitignore`
 
+# local SQLite databases (they hold user accounts)
+*.db
+*.db-shm
+*.db-wal
+
 # dotenv files
 .env
 
