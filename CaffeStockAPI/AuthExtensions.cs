@@ -1,10 +1,36 @@
 using CaffeStockAPI.Models;
 using Microsoft.AspNetCore.Identity;
-
+using CaffeStockAPI.Data;
 namespace CaffeStockAPI;
 
 public static class AuthExtensions
 {
+    public static void AddCaffeStockAuth(this IServiceCollection services)
+    {
+        services.AddIdentityCore<IdentityUser>()
+            .AddRoles<IdentityRole>()
+            .AddEntityFrameworkStores<CaffeStockContext>()
+            .AddSignInManager();
+
+        services.AddAuthentication(IdentityConstants.ApplicationScheme)
+            .AddIdentityCookies();
+        services.AddAuthorization();
+
+        services.ConfigureApplicationCookie(options =>
+        {
+            options.Cookie.SameSite = SameSiteMode.Strict;
+            options.Events.OnRedirectToLogin = context =>
+            {
+                context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                return Task.CompletedTask;
+            };
+            options.Events.OnRedirectToAccessDenied = context =>
+            {
+                context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                return Task.CompletedTask;
+            };
+        });
+    }
     public static async Task SeedAdminAsync(this WebApplication app)
     {
         using var scope = app.Services.CreateScope();

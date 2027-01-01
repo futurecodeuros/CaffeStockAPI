@@ -3,7 +3,7 @@ using CaffeStockAPI.Data;
 using CaffeStockAPI.Dtos;
 using CaffeStockAPI.Endpoints;
 using CaffeStockAPI.Models;
-using Microsoft.AspNetCore.Identity;
+
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.ConfigureHttpJsonOptions(options =>
@@ -14,13 +14,15 @@ builder.Services.AddValidation();
 
 var connString = builder.Configuration.GetConnectionString("CaffeStock");
 builder.Services.AddSqlite<CaffeStockContext>(connString);
-builder.Services.AddIdentityCore<IdentityUser>()
-    .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<CaffeStockContext>();
+builder.Services.AddCaffeStockAuth();
 var app = builder.Build();
 
 app.MigrateDb();
 await app.SeedAdminAsync();
+
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapAuthEndpoints();
 app.MapStockEndpoints();
 app.MapArticleEndpoints();
 
