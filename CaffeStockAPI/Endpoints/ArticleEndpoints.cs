@@ -11,7 +11,7 @@ public static class ArticleEndpoints
 
     public static void MapArticleEndpoints(this WebApplication app)
     {
-        var group = app.MapGroup("/api/article");
+        var group = app.MapGroup("/api/article").RequireAuthorization();
 
         // GET /api/article
         group.MapGet("/", async (CaffeStockContext dbContext) =>
@@ -38,7 +38,8 @@ public static class ArticleEndpoints
 
             var articleDto = new ArticleSummaryDto(article.Id, article.Name);
             return Results.CreatedAtRoute(GetArticleEndpointName, new { id = article.Id }, articleDto);
-        });
+        })
+            .RequireAuthorization(policy => policy.RequireRole(Roles.Admin));
 
         // PUT /api/article/{id}
         group.MapPut("/{id}", async (int id, ArticleDto dto, CaffeStockContext dbContext) =>
@@ -54,16 +55,23 @@ public static class ArticleEndpoints
             await dbContext.SaveChangesAsync();
 
             return Results.NoContent();
-        });
+        })
+            .RequireAuthorization(policy => policy.RequireRole(Roles.Admin));
 
         // DELETE /api/article/{id}
         group.MapDelete("/{id}", async (int id, CaffeStockContext dbContext) =>
         {
+            if (await dbContext.CaffeStocks.AnyAsync(stock => stock.ArticleId == id))
+            {
+                return Results.Conflict();
+            }
+
             await dbContext.Articles
                 .Where(article => article.Id == id)
                 .ExecuteDeleteAsync();
 
             return Results.NoContent();
-        });
+        })
+            .RequireAuthorization(policy => policy.RequireRole(Roles.Admin));
     }
 }

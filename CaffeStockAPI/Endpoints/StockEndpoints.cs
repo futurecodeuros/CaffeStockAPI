@@ -11,7 +11,7 @@ public static class StockEndpoints
 
     public static void MapStockEndpoints(this WebApplication app)
     {
-        var group = app.MapGroup("/api/stock");
+        var group = app.MapGroup("/api/stock").RequireAuthorization();
 
         // GET /api/stock
         group.MapGet("/", async (CaffeStockContext dbContext) =>
@@ -104,6 +104,7 @@ public static class StockEndpoints
                 .ExecuteDeleteAsync();
 
             return Results.NoContent();
-        });
+        })
+            .RequireAuthorization(policy => policy.RequireRole(Roles.Admin));
     }
 }
